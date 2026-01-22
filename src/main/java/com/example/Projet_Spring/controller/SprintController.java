@@ -8,6 +8,7 @@ import com.example.Projet_Spring.mapper.UserStoryMapper;
 import com.example.Projet_Spring.model.Sprint;
 import com.example.Projet_Spring.model.UserStory;
 import com.example.Projet_Spring.service.interfaces.SprintService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class SprintController {
         this.sprintService = sprintService;
         this.userStoryMapper = userStoryMapper;
     }
-
+    @PreAuthorize("hasRole('SCRUM_MASTER')")
     @PostMapping
     public SprintResponseDTO createSprint(@RequestBody SprintRequestDTO dto) {
         Sprint sprint = sprintService.createSprint(dto);
@@ -36,6 +37,7 @@ public class SprintController {
         Sprint sprint = sprintService.updateSprint(id, dto);
         return mapToDTO(sprint);
     }
+    @PreAuthorize("hasRole('SCRUM_MASTER')")
     @PostMapping("/{id}/user-stories")
     public UserStoryResponseDTO addUserStoryToSprint(
             @PathVariable Long id,

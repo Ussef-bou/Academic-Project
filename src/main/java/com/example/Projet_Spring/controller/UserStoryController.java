@@ -5,10 +5,11 @@ import com.example.Projet_Spring.dto.UserStoryResponseDTO;
 import com.example.Projet_Spring.mapper.UserStoryMapper;
 import com.example.Projet_Spring.model.UserStory;
 import com.example.Projet_Spring.service.interfaces.UserStoryService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@PreAuthorize("hasRole('PRODUCT_OWNER')")
 @RestController
 @RequestMapping("/api/user-stories")
 public class UserStoryController {
@@ -21,7 +22,7 @@ public class UserStoryController {
         this.userStoryService = userStoryService;
         this.userStoryMapper = userStoryMapper;
     }
-
+    @PreAuthorize("hasRole('PRODUCT_OWNER')")
     @PostMapping
     public UserStoryResponseDTO createUserStory(@RequestBody UserStoryRequestDTO dto) {
         UserStory us = userStoryService.createUserStory(dto);

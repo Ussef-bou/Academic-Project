@@ -6,11 +6,12 @@ import com.example.Projet_Spring.mapper.TaskMapper;
 import com.example.Projet_Spring.model.Statut;
 import com.example.Projet_Spring.model.Task;
 import com.example.Projet_Spring.service.interfaces.TaskService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
+@PreAuthorize("hasRole('DEVELOPER')")
 @RestController
 @RequestMapping("/api/tasks")
 public class TaskController {
@@ -22,14 +23,14 @@ public class TaskController {
         this.taskService = taskService;
         this.taskMapper = taskMapper;
     }
-
+    @PreAuthorize("hasRole('DEVELOPER')")
     @PostMapping("/user-story/{usId}")
     public TaskResponseDTO createTask(@PathVariable Long usId,
                                       @RequestBody TaskRequestDTO dto) {
         Task task = taskService.createTask(usId, dto);
         return taskMapper.toResponseDTO(task);
     }
-
+    @PreAuthorize("hasRole('DEVELOPER')")
     @PutMapping("/{id}")
     public TaskResponseDTO updateTask(@PathVariable Long id,
                                       @RequestBody TaskRequestDTO dto) {

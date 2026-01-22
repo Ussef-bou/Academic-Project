@@ -5,6 +5,7 @@ import com.example.Projet_Spring.dto.UserStoryInBacklogDTO;
 import com.example.Projet_Spring.model.UserStory;
 import com.example.Projet_Spring.model.ProductBacklog;
 import com.example.Projet_Spring.service.interfaces.ProductBacklogService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,16 +19,17 @@ public class ProductBacklogController {
     public ProductBacklogController(ProductBacklogService service) {
         this.service = service;
     }
-
+    @PreAuthorize("hasRole('PRODUCT_OWNER')")
     @PostMapping
     public ProductBacklog create(@RequestBody ProductBacklogRequestDTO dto) {
         return service.create(dto);
     }
-
+    @PreAuthorize("hasRole('PRODUCT_OWNER')")
     @PutMapping("/{id}")
     public ProductBacklog update(@PathVariable Long id, @RequestBody ProductBacklogRequestDTO dto) {
         return service.update(id, dto);
     }
+    @PreAuthorize("hasRole('PRODUCT_OWNER')")
     @PostMapping("/{id}/user-stories")
     public UserStory addUserStoryToBacklog(@PathVariable Long id,
                                            @RequestBody UserStoryInBacklogDTO dto) {

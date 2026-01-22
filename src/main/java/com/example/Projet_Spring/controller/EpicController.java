@@ -4,6 +4,7 @@ import com.example.Projet_Spring.dto.EpicRequestDTO;
 import com.example.Projet_Spring.dto.EpicResponseDTO;
 import com.example.Projet_Spring.mapper.EpicMapper;
 import com.example.Projet_Spring.service.interfaces.EpicService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,7 +21,7 @@ public class EpicController {
         this.epicMapper = epicMapper;
     }
 
-
+    @PreAuthorize("hasRole('PRODUCT_OWNER')")
     @PostMapping
     public EpicResponseDTO createEpic(@RequestBody EpicRequestDTO dto) {
         return epicMapper.toResponseDTO(
